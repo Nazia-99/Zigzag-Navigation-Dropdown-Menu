@@ -1,0 +1,119 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.cf::before,
+.cf:after{
+    content: '';
+    display: table;
+}
+.cf:after{
+    clear: both;
+}
+.cf{
+    zoom: 1;
+}
+.menu,
+.submenu{
+    list-style: none;
+}
+.menu{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.menu > li{
+    background: #34495e;
+    float: left;
+    text-align: center;
+    position: relative;
+    width: 100px;
+    transform: skewX(25deg);
+    transition: 0.3s;
+}
+.menu > li:hover{
+    background: #e74c3c;
+}
+.menu a{
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+.menu > li > a{
+    padding: 1em 2em;
+    transform: skewX(-25deg);
+}
+.submenu{
+    position: absolute;
+    width: 22  0px;
+    top: 100%;
+    left: 50%;
+    margin-left: -110px;
+    transform: skewX(-25deg);
+    transform-origin: left top;
+}
+.submenu li{
+    position: relative;
+    overflow: hidden;
+    background: #34495e;
+    visibility: hidden;
+    opacity: 0;
+    transition: transform 0.2s ease;
+}
+.submenu li:hover{
+    background: #e74c3c;
+}
+.submenu a{
+    padding: 1em 2em;  
+}
+.submenu li::after{
+    content: '';
+    position: absolute;
+    top: -125%;
+    height: 100%;
+    width: 100%;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+}
+.submenu > li:nth-child(odd){
+    transform: skewX(-25deg) translateX(0);
+} 
+.submenu > li:nth-child(odd) > a{
+    transform: skewX(25deg);
+}
+.submenu > li:nth-child(odd)::after{
+    transform: skewX(-25deg) rotate(3deg);
+    right: -50%;
+}
+.submenu > li:nth-child(even){
+    transform: skewX(25deg) translateX(0);
+} 
+.submenu > li:nth-child(even) > a{
+    transform: skewX(-25deg);
+}
+.submenu > li:nth-child(even)::after{
+    transform: skewX(25deg) rotate(3deg);
+    left: -50%;
+}
+.menu > li:hover .submenu,
+.menu > li:hover .submenu li{
+    opacity: 1;
+    visibility: visible;
+}
+.menu > li:hover .submenu li:nth-child(odd){
+    transform: skewX(-25deg) translateX(-15px);
+}
+.menu > li:hover .submenu li:nth-child(even){
+    transform: skewX(25deg) translateX(15px);
+}
